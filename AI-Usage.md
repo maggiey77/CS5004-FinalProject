@@ -40,7 +40,7 @@ These summaries describe the technical areas in which AI assistance was used. Th
 
 I defined the educational objectives, functional requirements, adaptive difficulty rules, and user experience of MathPath. I evaluated the application through practical testing, identified issues, requested improvements, and documented object-oriented design principles in the source code.
 
-AI assistance included implementation code, debugging guidance, technical documentation, and presentation preparation.
+AI assistance included implementation code, debugging guidance, technical documentation.
 
 ## 5. AI-Generated Code
 

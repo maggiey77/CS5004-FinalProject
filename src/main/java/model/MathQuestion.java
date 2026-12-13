@@ -1,6 +1,7 @@
 package model;
 
 /** An immutable arithmetic question with a scaffold and worked explanation. */
+//OOD: immutability - question data cannot be modified after creation.
 public record MathQuestion(int a, int b, Operation operation) {
     public int answer() {
         return switch (operation) {
@@ -20,6 +21,8 @@ public record MathQuestion(int a, int b, Operation operation) {
             case DIV -> "How many groups of " + b + " make " + a + "? Use a multiplication fact or repeated subtraction.";
         };
     }
+
+    //OOD: DRY - reuses place-value logic for addition and subtraction.
     private String placeValueExplanation(boolean add) {
         if (b < 10) return "Start at " + a + " and count " + (add ? "forward " : "backward ") + b + " steps. You reach " + answer() + ".";
         int running = a;

@@ -13,6 +13,7 @@ public final class Quiz {
     private final String student;
     private final Level initial;
     private final Operation topic;
+    // OOD: Composition - a quiz contains a difficulty manager and a question generator.
     private final DifficultyManager difficulty;
     private final QuestionGenerator generator;
     private MathQuestion question;
@@ -81,10 +82,12 @@ public final class Quiz {
     }
     /** Evaluate an answer; retries never affect the adaptation streak. */
     public Feedback submit(int value) {
+        // OOD: Defensive Programming - prevents submissions in an invalid quiz state.
         if (resolved || finished()) throw new IllegalStateException("Move to the next question first.");
         attempts++;
         boolean correct = question.isCorrect(value);
         if (attempts == 1) {
+            //OOD: Delegation - delegates difficulty adjustment to difficultyManager.
             downgraded = difficulty.recordFirstAttempt(correct);
             if (correct) { firstCorrect++; feedback = Feedback.CORRECT; }
             else { feedback = Feedback.HINT; return feedback; }

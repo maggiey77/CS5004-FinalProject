@@ -35,6 +35,7 @@ public final class ProgressRepository {
     public Quiz load(String name) throws IOException {
         Path file = file(name);
         if (Files.notExists(file)) return null;
+        //OOD: Resource Management - automatically closes the input stream using try-with-resources.
         try (var in = new DataInputStream(Files.newInputStream(file))) {
             if (in.readInt() != FORMAT_VERSION) throw new IOException("Unsupported progress file version.");
             return Quiz.readProgress(in);

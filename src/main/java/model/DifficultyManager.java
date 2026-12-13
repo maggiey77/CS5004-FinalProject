@@ -1,7 +1,9 @@
 package model;
 
 /** Counts first-attempt misses on distinct questions. Never increases difficulty. */
+// OOD: Single responsibility principle - manages difficulty adjustment only.
 public final class DifficultyManager {
+    // OOD: Encapsulation - protects the internal difficulty state.
     private Level level;
     private int consecutiveWrong;
     public DifficultyManager(Level initial) { this(initial, 0); }

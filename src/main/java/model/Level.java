@@ -1,6 +1,7 @@
 package model;
 
 /** Five learner-selected difficulty levels. */
+// OOD: Appropriate Data Types - uses an enum to represent valid difficulty levels.
 public enum Level {
     BRACHIOSAURUS("Brachiosaurus", 20, 0),
     STEGOSAURUS("Stegosaurus", 100, 5),

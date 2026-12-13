@@ -22,6 +22,8 @@ public final class MathPathController {
         String save = "Not yet saved";
         Session(String name, Quiz quiz) { this.name = name; this.quiz = quiz; }
     }
+
+    //OOD: Constructor Injection - receives the repository as a dependency.
     public MathPathController(StudentRepository repository) {
         this.repository = repository;
         this.progress = new ProgressRepository(repository.path().resolveSibling("progress"));

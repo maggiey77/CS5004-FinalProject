@@ -5,6 +5,8 @@ import java.util.Random;
 /** Generates whole-number questions appropriate for a selected level. */
 public final class QuestionGenerator {
     private final Random random;
+
+    //OOD: Testability - accepts a Random instance to support reproducible unit tests.
     public QuestionGenerator(Random random) { this.random = random; }
 
     public MathQuestion next(Level level, Operation preferred) {
